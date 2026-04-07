@@ -1,0 +1,135 @@
+import numpy as np
+import skfuzzy as fuzz
+from skfuzzy import control as ctrl
+
+KejelasanInformasi = ctrl.Antecedent(np.arange(0, 100), 'KejelasanInformasi')
+KejelasanPersyaratan = ctrl.Antecedent(np.arange(0, 100), 'KejelasanPersyaratan')
+KemampuanPetugas = ctrl.Antecedent(np.arange(0, 100), 'KemampuanPetugas')
+KetersediaanSarpras = ctrl.Antecedent(np.arange(0, 100), 'KetersediaanSarpras')
+KepuasanPelayanan = ctrl.Consequent(np.arange(0, 400), 'KepuasanPelayanan')
+
+KejelasanInformasi['TidakMemuaskan'] = fuzz.trapmf(KejelasanInformasi.universe, [0, 0, 60, 75])
+KejelasanInformasi['CukupMemuaskan'] = fuzz.trimf(KejelasanInformasi.universe, [60, 75, 90])
+KejelasanInformasi['Memuaskan'] = fuzz.trapmf(KejelasanInformasi.universe, [75, 90, 100, 100])
+
+KejelasanPersyaratan['TidakMemuaskan'] = fuzz.trapmf(KejelasanPersyaratan.universe, [0, 0, 60, 75])
+KejelasanPersyaratan['CukupMemuaskan'] = fuzz.trimf(KejelasanPersyaratan.universe, [60, 75, 90])
+KejelasanPersyaratan['Memuaskan'] = fuzz.trapmf(KejelasanPersyaratan.universe, [75, 90, 100, 100])
+
+KemampuanPetugas['TidakMemuaskan'] = fuzz.trapmf(KemampuanPetugas.universe, [0, 0, 60, 75])
+KemampuanPetugas['CukupMemuaskan'] = fuzz.trimf(KemampuanPetugas.universe, [60, 75, 90])
+KemampuanPetugas['Memuaskan'] = fuzz.trapmf(KemampuanPetugas.universe, [75, 90, 100, 100])
+
+KetersediaanSarpras['TidakMemuaskan'] = fuzz.trapmf(KetersediaanSarpras.universe, [0, 0, 60, 75])
+KetersediaanSarpras['CukupMemuaskan'] = fuzz.trimf(KetersediaanSarpras.universe, [60, 75, 90])
+KetersediaanSarpras['Memuaskan'] = fuzz.trapmf(KetersediaanSarpras.universe, [75, 90, 100, 100])
+
+KepuasanPelayanan['TidakMemuaskan'] = fuzz.trapmf(KepuasanPelayanan.universe, [0, 0, 50, 75])
+KepuasanPelayanan['KurangMemuaskan'] = fuzz.trapmf(KepuasanPelayanan.universe, [50, 70, 100, 150])
+KepuasanPelayanan['CukupMemuaskan'] = fuzz.trapmf(KepuasanPelayanan.universe, [100, 150, 250, 275])
+KepuasanPelayanan['Memuaskan'] = fuzz.trapmf(KepuasanPelayanan.universe, [250, 275, 325, 350])
+KepuasanPelayanan['SangatMemuaskan'] = fuzz.trapmf(KepuasanPelayanan.universe, [325, 350, 400, 400])
+
+aturan1 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['TidakMemuaskan'])
+aturan2 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['TidakMemuaskan'])
+aturan3 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['TidakMemuaskan'])
+aturan4 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['TidakMemuaskan'])
+aturan5 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['TidakMemuaskan'])
+aturan6 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan7 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['TidakMemuaskan'])
+aturan8 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan9 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan10 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['TidakMemuaskan'])
+aturan11 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['TidakMemuaskan'])
+aturan12 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan13 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['TidakMemuaskan'])
+aturan14 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan15 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan16 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan17 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan18 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan19 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['TidakMemuaskan'])
+aturan20 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan21 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan22 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan23 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan24 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan25 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan26 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan27 = ctrl.Rule(KejelasanInformasi['TidakMemuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['Memuaskan'])
+
+aturan28 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['TidakMemuaskan'])
+aturan29 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['TidakMemuaskan'])
+aturan30 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan31 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['TidakMemuaskan'])
+aturan32 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan33 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan34 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan35 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan36 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan37 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['TidakMemuaskan'])
+aturan38 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan39 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan40 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan41 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan42 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan43 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan44 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan45 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan46 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan47 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan48 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan49 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan50 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan51 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan52 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan53 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan54 = ctrl.Rule(KejelasanInformasi['CukupMemuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['SangatMemuaskan'])
+
+aturan55 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['TidakMemuaskan'])
+aturan56 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan57 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan58 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan59 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan60 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan61 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan62 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan63 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['TidakMemuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan64 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan65 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan66 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan67 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan68 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan69 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan70 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan71 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan72 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['CukupMemuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['SangatMemuaskan'])
+aturan73 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['CukupMemuaskan'])
+aturan74 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan75 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['TidakMemuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan76 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan77 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan78 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['CukupMemuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['SangatMemuaskan'])
+aturan79 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['TidakMemuaskan'], KepuasanPelayanan['Memuaskan'])
+aturan80 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['CukupMemuaskan'], KepuasanPelayanan['SangatMemuaskan'])
+aturan81 = ctrl.Rule(KejelasanInformasi['Memuaskan'] & KejelasanPersyaratan['Memuaskan'] & KemampuanPetugas['Memuaskan'] & KetersediaanSarpras['Memuaskan'], KepuasanPelayanan['SangatMemuaskan'])
+
+engine = ctrl.ControlSystem([aturan1, aturan2, aturan3, aturan4, aturan5, aturan6, aturan7, aturan8, aturan9, aturan10,
+                             aturan11, aturan12, aturan13, aturan14, aturan15, aturan16, aturan17, aturan18,aturan19, aturan20,
+                             aturan21, aturan22, aturan23, aturan24, aturan25, aturan26, aturan27,aturan28, aturan29, aturan30,
+                             aturan31, aturan32, aturan33, aturan34, aturan35, aturan36, aturan37, aturan38, aturan39, aturan40,
+                             aturan41, aturan42, aturan43, aturan44, aturan45, aturan46, aturan47, aturan48, aturan49, aturan50,
+                             aturan51, aturan52, aturan53, aturan54, aturan55, aturan56, aturan57, aturan58, aturan59, aturan60,
+                             aturan61, aturan62, aturan63, aturan64, aturan65, aturan66, aturan67, aturan68, aturan69, aturan70,
+                             aturan71, aturan72, aturan73, aturan74, aturan75, aturan76, aturan77, aturan78, aturan79, aturan80, aturan81])
+system = ctrl.ControlSystemSimulation(engine)
+
+system.input['KejelasanInformasi'] = 80
+system.input['KejelasanPersyaratan'] = 60
+system.input['KemampuanPetugas'] = 50
+system.input['KetersediaanSarpras'] = 90
+system.compute()
+print(system.output['KepuasanPelayanan'])
+
+KepuasanPelayanan.view(sim=system)
+input("Tekan ENTER untuk melanjutkan")
